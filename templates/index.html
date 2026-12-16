@@ -1,0 +1,480 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="NEXUS - Intelligent Resume and Job Description Matching">
+
+    <title>NEXUS | Resume Intelligence</title>
+
+    <!-- CSS Connection -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h2>NEXUS<span>.</span></h2>
+            <p>RESUME INTELLIGENCE</p>
+        </div>
+
+        <nav class="navigation">
+
+            <p class="nav-heading">WORKSPACE</p>
+
+            <a href="#dashboard" class="nav-link active">
+                <span>◈</span> Dashboard
+            </a>
+
+            <a href="#analyzer" class="nav-link">
+                <span>⌕</span> Resume Analyzer
+            </a>
+
+            <a href="#history" class="nav-link">
+                <span>◷</span> Analysis History
+            </a>
+
+            <p class="nav-heading">PREFERENCES</p>
+
+            <button type="button" class="nav-link" id="themeToggle">
+                <span>◐</span> Toggle Theme
+            </button>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>POWERED BY</p>
+            <h3>NEXUS AI ENGINE</h3>
+            <span>Version 2.0</span>
+        </div>
+
+    </aside>
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main class="main-content">
+
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div class="breadcrumb">
+                <span>Workspace</span>
+                <span>/</span>
+                <strong>Dashboard</strong>
+            </div>
+
+            <div class="topbar-right">
+
+                <span class="system-status">
+                    <span class="status-dot"></span>
+                    System Online
+                </span>
+
+                <div class="profile">
+                    <div class="profile-avatar">N</div>
+                    <div>
+                        <h4>My Workspace</h4>
+                        <p>Resume Analyst</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- ================= DASHBOARD ================= -->
+
+        <section class="dashboard-section" id="dashboard">
+
+            <div class="welcome-section">
+
+                <div>
+                    <p class="eyebrow">YOUR CAREER WORKSPACE</p>
+
+                    <h1>
+                        Your career,<br>
+                        <span>optimized.</span>
+                    </h1>
+
+                    <p class="welcome-description">
+                        Analyze your resume against job descriptions.
+                        Discover skill gaps and improve your opportunities.
+                    </p>
+                </div>
+
+                <a href="#analyzer" class="primary-button">
+                    + New Analysis
+                </a>
+
+            </div>
+
+
+            <!-- STATISTICS -->
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <p>Total Analyses</p>
+                    <h2 id="totalAnalyses">—</h2>
+                    <span>All-time resume checks</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Average Match Score</p>
+                    <h2 id="averageScore">—</h2>
+                    <span>Across all analyses</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Latest Match Score</p>
+                    <h2 id="latestScore">—</h2>
+                    <span>Most recent analysis</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= RESUME ANALYZER ================= -->
+
+        <section class="analyzer-section" id="analyzer">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">INTELLIGENT ANALYSIS</p>
+                    <h2>Analyze your resume</h2>
+                    <p>
+                        Upload your resume and provide the target job description.
+                    </p>
+                </div>
+
+                <span class="analysis-badge">
+                    PDF ANALYSIS
+                </span>
+
+            </div>
+
+
+            <form id="analysisForm" enctype="multipart/form-data">
+
+                <div class="analyzer-grid">
+
+
+                    <!-- RESUME UPLOAD -->
+
+                    <div class="input-card">
+
+                        <div class="card-heading">
+                            <h3>01. Upload Resume</h3>
+                            <span>Required</span>
+                        </div>
+
+                        <label for="resumeFile" class="upload-area">
+
+                            <div class="upload-icon">
+                                ↑
+                            </div>
+
+                            <h3>Drop your resume here</h3>
+
+                            <p>
+                                or click to browse files
+                            </p>
+
+                            <span>
+                                PDF files only · Maximum size 10 MB
+                            </span>
+
+                            <input
+                                type="file"
+                                id="resumeFile"
+                                name="resume"
+                                accept=".pdf,application/pdf"
+                                required
+                            >
+
+                        </label>
+
+                        <div id="fileInfo" class="file-info" aria-live="polite">
+                            No file selected
+                        </div>
+
+                    </div>
+
+
+                    <!-- JOB DETAILS -->
+
+                    <div class="input-card">
+
+                        <div class="card-heading">
+                            <h3>02. Target Opportunity</h3>
+                            <span>Required</span>
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="company">
+                                Company Name
+                            </label>
+
+                            <input
+                                type="text"
+                                id="company"
+                                name="company"
+                                placeholder="e.g. Google, Amazon, Microsoft"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="jobDescription">
+                                Job Description
+                            </label>
+
+                            <textarea
+                                id="jobDescription"
+                                name="job_description"
+                                rows="8"
+                                placeholder="Paste the complete job description here..."
+                                required
+                            ></textarea>
+
+                            <div class="textarea-footer">
+                                <span>Include responsibilities and requirements.</span>
+                                <span id="characterCount">0 characters</span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SUBMIT BUTTON -->
+
+                <div class="analyze-action">
+
+                    <p>
+                        <span>✦</span>
+                        Your resume data will be processed for this analysis.
+                    </p>
+
+                    <button
+                        type="submit"
+                        id="analyzeButton"
+                        class="primary-button"
+                    >
+                        <span>Analyze Resume</span>
+                        <span>→</span>
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- ================= LOADING STATE ================= -->
+
+        <section id="loadingSection" class="loading-section" hidden>
+
+            <div class="loader"></div>
+
+            <h3>Analyzing your resume...</h3>
+
+            <p>
+                Comparing resume content with job requirements.
+            </p>
+
+        </section>
+
+
+        <!-- ================= ANALYSIS RESULTS ================= -->
+
+        <section id="resultsSection" class="results-section" hidden>
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">ANALYSIS COMPLETE</p>
+                    <h2>Your analysis results</h2>
+                    <p id="resultCompany">Company analysis</p>
+                </div>
+
+                <span class="analysis-badge">
+                    COMPLETED
+                </span>
+
+            </div>
+
+
+            <div class="results-grid">
+
+
+                <!-- MATCH SCORE -->
+
+                <div class="result-card score-card">
+
+                    <p class="result-label">RESUME MATCH SCORE</p>
+
+                    <div class="score-circle" id="scoreCircle">
+
+                        <div class="score-content">
+
+                            <h2 id="matchScore">0%</h2>
+                            <span>Similarity</span>
+
+                        </div>
+
+                    </div>
+
+                    <p class="score-description">
+                        Based on textual similarity between your resume
+                        and the job description.
+                    </p>
+
+                </div>
+
+
+                <!-- MISSING KEYWORDS -->
+
+                <div class="result-card keywords-card">
+
+                    <div class="card-heading">
+                        <h3>Missing Keywords</h3>
+                        <span id="missingCount">0</span>
+                    </div>
+
+                    <p>
+                        These job description keywords were not found
+                        in your resume.
+                    </p>
+
+                    <div id="missingKeywords" class="keyword-container">
+                        <!-- JavaScript will insert keywords here -->
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="result-footer">
+
+                <p>
+                    Remember: textual similarity is not the same as
+                    actual job qualification.
+                </p>
+
+                <button
+                    type="button"
+                    id="newAnalysisButton"
+                    class="secondary-button"
+                >
+                    Start New Analysis
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= ANALYSIS HISTORY ================= -->
+
+        <section class="history-section" id="history">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">YOUR ACTIVITY</p>
+                    <h2>Recent analyses</h2>
+                    <p>Track your previous resume comparisons.</p>
+                </div>
+
+                <button
+                    type="button"
+                    id="refreshHistory"
+                    class="secondary-button"
+                >
+                    ↻ Refresh
+                </button>
+
+            </div>
+
+
+            <div class="history-table-container">
+
+                <table class="history-table">
+
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Company</th>
+                            <th>Match Score</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="historyTableBody">
+
+                        <tr>
+                            <td colspan="3">
+                                No analysis history available.
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= FOOTER ================= -->
+
+        <footer class="main-footer">
+
+            <p>
+                © 2026 NEXUS Resume Intelligence.
+                Built to help you move forward.
+            </p>
+
+            <span>VERSION 2.0</span>
+
+        </footer>
+
+    </main>
+
+
+    <!-- JavaScript Connection -->
+
+    <script
+        src="{{ url_for('static', filename='js/script.js') }}"
+        defer
+    ></script>
+
+</body>
+
+</html>
