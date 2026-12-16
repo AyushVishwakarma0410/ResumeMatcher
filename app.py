@@ -21,6 +21,21 @@ def get_db_connection():
     return conn
 
 
+def initialize_database():
+    conn = get_db_connection()
+
+    conn.execute("""
+        CREATE TABLE IF NOT EXISTS checks (
+            day TEXT,
+            company TEXT,
+            score REAL
+        )
+    """)
+
+    conn.commit()
+    conn.close()
+
+
 # -------------------------------
 # HOME PAGE
 # -------------------------------
@@ -175,6 +190,8 @@ def get_stats():
 # -------------------------------
 # RUN APPLICATION
 # -------------------------------
+
+initialize_database()
 
 if __name__ == "__main__":
     app.run(debug=True)
